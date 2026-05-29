@@ -1,0 +1,43 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+
+# Virtual environments
+.v/
+.venv/
+venv/
+env/
+ENV/
+
+# Flask/runtime output
+flask.out.log
+flask.err.log
+*.log
+bone_tumor_proj/BONE TUMOR FINAL/static/uploads/*
+!bone_tumor_proj/BONE TUMOR FINAL/static/uploads/.gitkeep
+
+# Local verification artifacts
+prediction_check*.html
+served_detector*.html
+bone_tumor_proj/BONE TUMOR FINAL/static/uploads/test_prediction.jpg
+bone_tumor_proj/BONE TUMOR FINAL/static/uploads/tta_prediction.jpg
+bone_tumor_proj/BONE TUMOR FINAL/static/uploads/ui_prediction.jpg
+
+# Notebook/runtime checkpoints
+.ipynb_checkpoints/
+bone_tumor_proj/BONE TUMOR FINAL/static/eda_plots/Untitled.ipynb
+
+# OS/editor files
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+
+# Generated reports from optional evaluation scripts
+*_confusion_matrix.png
+!bone_tumor_proj/BONE TUMOR FINAL/static/model_parameter/*_confusion_matrix.png
+best_weights.h5
+
+# Local training/validation dataset
+bone_tumor_proj/BONE TUMOR FINAL/bone_tumor_fused_data/

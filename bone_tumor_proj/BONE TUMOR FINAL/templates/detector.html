@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<!-- Created By CodingNepal -->
+<html lang="en" dir="ltr">
+
+<head>
+  <title>BONE TUMOR</title>
+  <meta charset="utf-8">
+  <!-- <title>Sider Menu Bar CSS</title> -->
+  <link rel="stylesheet" href="{{ url_for('static',filename='style.css') }}">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.3/css/all.min.css" />
+</head>
+
+<body>
+    <input type="checkbox" id="check" checked>
+    <label for="check">
+      <i class="fas fa-bars" id="btn"></i>
+      <i class="fas fa-times" id="cancel"></i>
+    </label>
+  <div class="sidebar">
+    <header>
+
+        <div class="profile">
+          <div class="brand-mark">BT</div>
+          <div class="brand-name">Bone Tumor</div>
+          <div class="brand-subtitle">AI-assisted scan screening</div>
+      </div>
+
+    </header>
+    <ul>
+      <li><a href="/"><i class="fas fa-home"></i>Home</a></li>
+      <li><a href="eda"><i class="fas fa-link"></i>EDA</a></li>
+      <li  class="active"><a href="detector"><i class="fas fa-heart"></i>Detector</a></li>
+      <li><a href="model_parameter"><i class="fas fa-calendar-week"></i>Model Parameters</a></li>
+      <!-- <li><a href="#"><i class="far fa-question-circle"></i>About</a></li>
+      <li><a href="#"><i class="fas fa-sliders-h"></i>Services</a></li>
+      <li><a href="#"><i class="far fa-envelope"></i>Contact</a></li> -->
+    </ul>
+  </div>
+  <section>
+    <div class="page-shell">
+      <div class="header_text">Detector</div>
+      <div class="detector-layout">
+        <div class="upload-panel">
+          <div class="upload-title"><i class="fas fa-cloud-upload-alt"></i> Upload Scan</div>
+          <div class="form">
+            <form action="/submit_detector" method="post" enctype="multipart/form-data" id="detector_form">
+              <label for="file" id="file_label" class="drop-zone">
+                <i class="fas fa-image"></i>
+                <span>Choose or drop one photo</span>
+                <small>JPG, PNG, or JPEG scan image</small>
+              </label>
+              <input type="file" name="file" id="file" accept="image/*" style="display: none;" required>
+
+              <input type="submit" name="upload" id="submit_btn" value="Run prediction" disabled>
+              <div class="selected-file" id="selected_file">No photo selected</div>
+              <div class="preview-wrap" id="preview_wrap">
+                <img id="preview_image" alt="Selected photo preview">
+              </div>
+            </form>
+          </div>
+          <div class="clinical-note">
+            Educational project only. This tool does not provide medical diagnosis. Results can vary when the image is blurry, cropped, from a different scan type, or unlike the training data.
+          </div>
+          <div class="tips-panel">
+            <h3><i class="fas fa-lightbulb"></i> Better Prediction Tips</h3>
+            <p>Use a clear single scan, avoid screenshots with text overlays, keep the region of interest visible, and use images similar to the training samples.</p>
+          </div>
+        </div>
+
+        <div class="results-panel">
+          <div class="results-title"><i class="fas fa-clipboard-check"></i> Prediction Results</div>
+
+          <div id="loader" style="height:130px;width:100px; margin:40px auto;display:none;text-align:center;">
+            <div>
+              <div class="loader-circle-25">
+                <p style="color:gray;font-size:14px; margin-top:20px;">Loading...</p>
+              </div>
+            </div>
+          </div>
+
+          <div id="info">
+            <div class="uploaded-image" id="upload_image">
+              {% if filename %}
+              <img src="{{ url_for('display_image', filename=filename) }}" alt="Uploaded scan">
+              {% endif %}
+            </div>
+
+            <div class="result-grid">
+              <div class="result-card">
+                <p>CNN Prediction</p>
+                <strong id="op1">{{ output1|default('Awaiting scan', true) }}</strong>
+                {% if confidence1 %}<span class="confidence">{{confidence1}}% confidence</span>{% endif %}
+                {% if confidence1 %}<div class="meter"><span style="width: {{confidence1}}%;"></span></div>{% endif %}
+              </div>
+              <div class="result-card">
+                <p>VGG Prediction</p>
+                <strong id="op2">{{ output2|default('Awaiting scan', true) }}</strong>
+                {% if confidence2 %}<span class="confidence">{{confidence2}}% confidence</span>{% endif %}
+                {% if confidence2 %}<div class="meter"><span style="width: {{confidence2}}%;"></span></div>{% endif %}
+              </div>
+              <div class="result-card">
+                <p>DenseNet Prediction</p>
+                <strong id="op3">{{ output3|default('Awaiting scan', true) }}</strong>
+                {% if confidence3 %}<span class="confidence">{{confidence3}}% confidence</span>{% endif %}
+                {% if confidence3 %}<div class="meter"><span style="width: {{confidence3}}%;"></span></div>{% endif %}
+              </div>
+              <div class="result-card final-card">
+                <p>Ensemble Conclusion</p>
+                <strong id="op4">{{ final_output|default('Awaiting scan', true) }}</strong>
+                {% if final_confidence %}<span class="confidence">{{final_confidence}}% confidence</span>{% endif %}
+                {% if final_confidence %}<div class="meter"><span style="width: {{final_confidence}}%;"></span></div>{% endif %}
+                {% if reliability %}
+                <div class="reliability">
+                  <i class="fas fa-shield-alt"></i>
+                  {{reliability}} - {{agreement_count}} of 3 models agree
+                </div>
+                {% endif %}
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+      <script>
+        var fileInput = document.getElementById('file');
+        var form = document.getElementById('detector_form');
+        var submitButton = document.getElementById('submit_btn');
+        var selectedFile = document.getElementById('selected_file');
+        var previewWrap = document.getElementById('preview_wrap');
+        var previewImage = document.getElementById('preview_image');
+        var dropZone = document.getElementById('file_label');
+
+        function load(){
+            if(fileInput.files.length === 0){
+                alert('choose a photo')
+                return false;
+            }
+            document.getElementById('loader').style.display="block";
+            document.getElementById('info').style.display="none";
+            submitButton.disabled = true;
+            return true;
+        }
+
+        function setSelectedFile(file){
+            if(!file){
+                selectedFile.innerText = 'No photo selected';
+                previewWrap.style.display = 'none';
+                submitButton.disabled = true;
+                return;
+            }
+
+            selectedFile.innerText = 'Selected: ' + file.name;
+            previewImage.src = URL.createObjectURL(file);
+            previewImage.onload = function(){
+                URL.revokeObjectURL(previewImage.src);
+            };
+            previewWrap.style.display = 'flex';
+            submitButton.disabled = false;
+        }
+
+        fileInput.addEventListener('click', function(){
+            fileInput.value = '';
+        });
+
+        fileInput.addEventListener('change', function(){
+            setSelectedFile(fileInput.files[0]);
+        });
+
+        ['dragenter', 'dragover'].forEach(function(eventName){
+            dropZone.addEventListener(eventName, function(event){
+                event.preventDefault();
+                dropZone.classList.add('is-dragging');
+            });
+        });
+
+        ['dragleave', 'drop'].forEach(function(eventName){
+            dropZone.addEventListener(eventName, function(event){
+                event.preventDefault();
+                dropZone.classList.remove('is-dragging');
+            });
+        });
+
+        dropZone.addEventListener('drop', function(event){
+            var files = event.dataTransfer.files;
+            if(files.length > 0){
+                fileInput.files = files;
+                setSelectedFile(files[0]);
+            }
+        });
+
+        form.addEventListener('submit', function(event){
+            if(!load()){
+                event.preventDefault();
+            }
+        });
+
+        function dis(){
+            document.getElementById('loader').style.display="none";
+            var x = document.getElementById('op1').innerText
+            var y = document.getElementById('op4').innerText
+            document.getElementById('op4').style.textTransform = 'upperCase';
+
+            if (x!='' && x.toLowerCase() != 'awaiting scan'){
+                    document.getElementById('upload_image').style.display="flex";
+                }
+            if (y.toLowerCase() == 'malignant'){
+                    document.getElementById('op4').style.color="#b42318";
+                 }
+        }
+        dis()
+    </script>
+  </section>
+
+</body>
+
+</html>

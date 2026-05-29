@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<!-- Created By CodingNepal -->
+<html lang="en" dir="ltr">
+
+<head>
+  <title>BONE TUMOR</title>
+  <meta charset="utf-8">
+  <!-- <title>Sider Menu Bar CSS</title> -->
+  <link rel="stylesheet" href="{{ url_for('static',filename='style.css') }}">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.3/css/all.min.css" />
+</head>
+
+<body>
+  <input type="checkbox" id="check" checked>
+    <label for="check">
+      <i class="fas fa-bars" id="btn"></i>
+      <i class="fas fa-times" id="cancel"></i>
+    </label>
+  <div class="sidebar">
+    <header>
+
+      <div class="profile">
+          <div class="brand-mark">BT</div>
+          <div class="brand-name">Bone Tumor</div>
+          <div class="brand-subtitle">AI-assisted scan screening</div>
+      </div>
+
+    </header>
+    <ul>
+      <li ><a href="/"><i class="fas fa-home"></i>Home</a></li>
+      <li><a href="eda"><i class="fas fa-link"></i>EDA</a></li>
+      <li><a href="detector"><i class="fas fa-heart"></i>Detector</a></li>
+      <li class="active"><a href="model_parameter"><i class="fas fa-calendar-week"></i>Model Parameters</a></li>
+      <!-- <li><a href="#"><i class="far fa-question-circle"></i>About</a></li>
+      <li><a href="#"><i class="fas fa-sliders-h"></i>Services</a></li>
+      <li><a href="#"><i class="far fa-envelope"></i>Contact</a></li> -->
+    </ul>
+  </div>
+  <section style="padding:0px 50px">
+      <div class="header_text" style="text-align:center;color:black;font-weight:bolder;font-size:50px;letter-spacing:3px;">
+          MODEL PARAMETERS
+      </div>
+
+      <div class="sub_h" style="color:black;font-weight:bolder;font-size:40px;margin-top:30px;">
+       <span style="font-size:55px;">1.</span> CNN
+      </div>
+
+      <div style="width:700px;margin:30px auto;text-align:center">
+        <div style="text-align:center">
+          <img src="{{ url_for('static', filename='model_parameter/1_cnn_classification_report.png') }}"
+                            alt="eda1 picture" height="500" width="700">
+        </div>
+        <div style="margin-top:20px">
+           fig. classification report of <b>cnn</b> model on test data
+        </div>
+
+        <div style="text-align:center;margin-top:30px">
+          <img src="{{ url_for('static', filename='model_parameter/1_cnn_confusion_matrix.png') }}"
+                            alt="eda1 picture" height="500" width="700">
+        </div>
+        <div style="margin-top:20px">
+          fig. confusion matrix of <b>cnn</b> model on test data
+        </div>
+          <br>
+          <hr>
+          <br>
+      </div>
+
+      <div class="sub_h" style="color:black;font-weight:bolder;font-size:40px;margin-top:30px;">
+        <span style="font-size:49px;">2.</span> VGG
+      </div>
+
+
+      <div style="width:700px;margin:30px auto;text-align:center">
+
+         <div style="text-align:center;margin-top:30px">
+          <img src="{{ url_for('static', filename='model_parameter/2_vgg_classification_report.png') }}"
+                            alt="eda1 picture" height="500" width="700">
+        </div>
+        <div style="margin-top:20px">
+          fig. classification report of <b>VGG16</b> model on test data
+        </div>
+
+        <div style="text-align:center;margin-top:30px">
+          <img src="{{ url_for('static', filename='model_parameter/2_vgg_confusion_matrix.png') }}"
+                            alt="eda1 picture" height="500" width="700">
+        </div>
+        <div style="margin-top:20px">
+          fig. confusion matrix of <b>VGG16</b> model on test data
+        </div>
+          <br>
+          <hr>
+          <br>
+      </div>
+
+      <div class="sub_h" style="color:black;font-weight:bolder;font-size:40px;margin-top:30px;">
+        <span style="font-size:50px;">3</span> DENSENET
+      </div>
+
+
+      <div style="width:700px;margin:30px auto;text-align:center">
+        <div style="text-align:center;margin-top:30px">
+          <img src="{{ url_for('static', filename='model_parameter/3_densenet_classification_report.png') }}"
+                            alt="eda1 picture" height="500" width="700">
+        </div>
+        <div style="margin-top:20px">
+          fig. classification report of <b>DenseNet121</b> model on test data
+        </div>
+
+        <div style="text-align:center;margin-top:30px">
+          <img src="{{ url_for('static', filename='model_parameter/3_densenet_confusion_matrix.png') }}"
+                            alt="eda1 picture" height="500" width="700">
+        </div>
+        <div style="margin-top:20px">
+          fig. confusion matrix of <b>DenseNet121</b> model on test data
+        </div>
+      </div>
+
+    <br><br><br><br><br>
+  </section>
+</body>
+
+</html>

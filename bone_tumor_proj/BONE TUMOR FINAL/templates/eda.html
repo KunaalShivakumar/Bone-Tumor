@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<!-- Created By CodingNepal -->
+<html lang="en" dir="ltr">
+
+<head>
+  <title>BONE TUMOR</title>
+  <meta charset="utf-8">
+  <!-- <title>Sider Menu Bar CSS</title> -->
+  <link rel="stylesheet" href="{{ url_for('static',filename='style.css') }}">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.3/css/all.min.css" />
+</head>
+
+<body>
+  <input type="checkbox" id="check" checked>
+  <label for="check">
+      <i class="fas fa-bars" id="btn"></i>
+      <i class="fas fa-times" id="cancel"></i>
+  </label>
+  <div class="sidebar">
+    <header>
+
+      <div class="profile">
+          <div class="brand-mark">BT</div>
+          <div class="brand-name">Bone Tumor</div>
+          <div class="brand-subtitle">AI-assisted scan screening</div>
+      </div>
+
+    </header>
+    <ul>
+      <li><a href="/"><i class="fas fa-home"></i>Home</a></li>
+      <li class="active"><a href="eda"><i class="fas fa-link"></i>EDA</a></li>
+      <li><a href="detector"><i class="fas fa-heart"></i>Detector</a></li>
+      <li><a href="model_parameter"><i class="fas fa-calendar-week"></i>Model Parameters</a></li>
+      <!-- <li><a href="#"><i class="far fa-question-circle"></i>About</a></li>
+      <li><a href="#"><i class="fas fa-sliders-h"></i>Services</a></li>
+      <li><a href="#"><i class="far fa-envelope"></i>Contact</a></li> -->
+    </ul>
+  </div>
+  <section>
+
+      <div class="header_text" style="text-align:center;">
+          Exploratory Data Analysis
+      </div>
+
+      <div style="width:700px;margin:0px auto;text-align:center">
+
+
+        <div style="text-align:center">
+          <img src="{{ url_for('static', filename='eda_plots/eda_1.png') }}"
+                            alt="eda1 picture" height="500" width="700">
+        </div>
+        <div style="margin-top:20px">
+          fig. Histogram plot of <b>image height</b> of scans in train directory
+        </div>
+        <br>
+        <hr>
+        <br>
+
+        <div style="text-align:center;margin-top:20px;">
+          <img src="{{ url_for('static', filename='eda_plots/eda_2.png') }}"
+                            alt="eda1 picture" height="700" width="700">
+        </div>
+        <div style="margin-top:20px">
+          fig. Distribution plot of <b>image height</b> of scans in train directory
+        </div>
+        <br>
+        <hr>
+        <br>
+
+        <div style="text-align:center;margin-top:20px;">
+          <img src="{{ url_for('static', filename='eda_plots/eda_3.png') }}"
+                            alt="eda1 picture" height="500" width="700">
+        </div>
+        <div style="margin-top:20px">
+          fig. Histogram plot of <b>image width</b> of scans in train directory
+        </div>
+        <br>
+        <hr>
+        <br>
+
+        <div style="text-align:center;margin-top:20px;">
+          <img src="{{ url_for('static', filename='eda_plots/eda_4.png') }}"
+                            alt="eda1 picture" height="700" width="700">
+        </div>
+        <div style="margin-top:20px">
+          fig. Distribution plot of <b>image width</b> of scans in train directory
+        </div>
+        <br>
+        <hr>
+        <br>
+
+        <div style="text-align:center;margin-top:20px;">
+          <img src="{{ url_for('static', filename='eda_plots/eda_5.png') }}"
+                            alt="eda1 picture" height="500" width="700">
+        </div>
+        <div style="margin-top:20px">
+          fig. Bar plot of <b>image classes</b> of scans in train directory
+        </div>
+        <br>
+        <hr>
+        <br>
+
+        <div style="text-align:center;margin-top:20px;">
+          <img src="{{ url_for('static', filename='eda_plots/eda_6.png') }}"
+                            alt="eda1 picture" height="700" width="700">
+        </div>
+        <div style="margin-top:20px">
+          fig. Distribution plot of <b>image classes</b> of scans in train directory
+        </div>
+        <br>
+        <hr>
+        <br>
+
+
+
+
+      </div>
+
+  </section>
+  <br><br><br>
+</body>
+
+</html>
